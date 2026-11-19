@@ -20,6 +20,41 @@ def get_primary_qid(person):
     return None
 
 
+def getMostRelevantOccupation(person):
+    occupation_ids = person.get("occupationIds") or []
+    if not occupation_ids:
+        occupation_ids = person.get("positionsHeld") or []
+        if not occupation_ids:
+            return None
+
+    # find best fitting occupation
+    # rank=deprecated ignorieren
+    # rank prefered occupation mit max Reference merken
+    # über alle ocupations die mit max reference merken
+
+    all_occu_max_ref_index = 0
+    all_occu_max_ref = -1
+    pref_occu_max_ref_index = -1
+    pref_occu_max_ref = -1
+
+    for index, occupation in enumerate(occupation_ids):
+        rank = occupation.get("rank")
+        references = occupation.get("references")
+        if rank == "deprecated":
+            continue
+        if all_occu_max_ref < references:
+            all_occu_max_ref = references
+            all_occu_max_ref_index = index
+        if rank == "preferred" and pref_occu_max_ref < references:
+            pref_occu_max_ref = references
+            pref_occu_max_ref_index = index
+
+    if pref_occu_max_ref_index > 0:
+        return occupation_ids[pref_occu_max_ref_index].get("id")
+    else:
+        return occupation_ids[all_occu_max_ref_index].get("id")
+
+
 @measure_runtime
 def run():
     print(f"Inputfile:  {INPUT_JSONL}")
@@ -44,8 +79,7 @@ def run():
 
             person = json.loads(line)
 
-            qid = get_primary_qid(person)
-
+            qid = getMostRelevantOccupation(person)
             if qid and qid in lookup:
                 #    person["occupationInfo"] = lookup[qid]
                 person["mainOccupationName"] = lookup[qid].get("clearname")

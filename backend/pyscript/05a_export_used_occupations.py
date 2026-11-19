@@ -23,7 +23,7 @@ def run():
             person = json.loads(line)
             occupation_ids = person.get("occupationIds") or []
             for occupation_id in occupation_ids:
-                occupations[occupation_id] += 1
+                occupations[occupation_id.get("id")] += 1
             processed += 1
             if processed % 100000 == 0:
                 print(f"{processed:,}".replace(",", ".") + " Personen geprüft")

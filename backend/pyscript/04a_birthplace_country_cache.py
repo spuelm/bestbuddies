@@ -8,7 +8,7 @@ from pylib.wiki_api import wdata_load_entities
 
 INPUT_FILE = cfg.RESULT_PHASE_3_FILE
 CACHE_FILE = cfg.COUNTRY_CACHE_FILE
-STATE_FILE = cfg.COUNTRY_STATE_FILE
+STATE_FILE = cfg.derive_state_filename(CACHE_FILE)
 
 BATCH_SIZE = 50
 SAVE_INTERVAL = 100

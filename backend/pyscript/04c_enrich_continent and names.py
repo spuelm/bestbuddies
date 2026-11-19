@@ -1,6 +1,6 @@
 import json
-from backend.pyscript.pylib.jsonl_writer import ensure_all_directories
-from backend.pyscript.pylib.utils import measure_runtime
+from pylib.jsonl_writer import ensure_all_directories
+from pylib.utils import measure_runtime
 import pylib.config as cfg
 
 INPUT_FILE = cfg.RESULT_PHASE_3_FILE
