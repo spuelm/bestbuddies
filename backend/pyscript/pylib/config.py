@@ -109,7 +109,9 @@ CENTURY_INDEX_FILE = (
     DATA_DIR
     / f"{PERSON_WITH_CENTURIES}_century/{PERSON_WITH_CENTURIES}_century-index.json"
 )
-
+RESULT_PHASE_6_FILE = PERSON_CANDIDATES_WITH_CENTURIES_FILE
+ALL_FILES.append(PERSON_CANDIDATES_WITH_CENTURIES_FILE)
+ALL_FILES.append(CENTURY_INDEX_FILE)
 # ----------------------------------------------------------------
 if __name__ == "__main__":
     print(f"Data directory: {DATA_DIR}")

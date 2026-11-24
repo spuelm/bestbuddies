@@ -21,11 +21,15 @@ def get_primary_qid(person):
 
 
 def getMostRelevantOccupation(person):
-    occupation_ids = person.get("occupationIds") or []
+    raw_occupation_ids = person.get("occupationIds") or []
+    raw_position_held = person.get("positionsHeld") or []
+    occupation_ids = []
+    if len(raw_position_held) > len(raw_occupation_ids):
+        occupation_ids = raw_position_held + raw_occupation_ids
+    else:
+        occupation_ids = raw_occupation_ids + raw_position_held
     if not occupation_ids:
-        occupation_ids = person.get("positionsHeld") or []
-        if not occupation_ids:
-            return None
+        return None
 
     # find best fitting occupation
     # rank=deprecated ignorieren

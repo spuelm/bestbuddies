@@ -15,7 +15,7 @@ TARGET_GROUPS = [
     {"name": "literat", "group": "Literatur"},
     {"name": "writer", "group": "Literatur"},
     {"name": "autor", "group": "Literatur"},
-    {"name": "Musik", "group": "Musik"},
+    {"name": "musik", "group": "Musik"},
     {"name": "music", "group": "Musik"},
     {"name": "singer", "group": "Musik"},
     {"name": "composer", "group": "Musik"},

@@ -52,7 +52,7 @@ import json
 count_empty = 0
 count_not_empty = 0
 
-with open(cfg.RESULT_PHASE_4_FILE, "r", encoding="utf-8") as f:
+with open(cfg.RESULT_PHASE_5_FILE, "r", encoding="utf-8") as f:
     for line in f:
         data = json.loads(line)
 

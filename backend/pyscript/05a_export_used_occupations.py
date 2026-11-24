@@ -22,6 +22,7 @@ def run():
                 continue
             person = json.loads(line)
             occupation_ids = person.get("occupationIds") or []
+            occupation_ids += person.get("positionsHeld") or []
             for occupation_id in occupation_ids:
                 occupations[occupation_id.get("id")] += 1
             processed += 1
