@@ -2,6 +2,7 @@ import json
 from pylib.utils import measure_runtime
 from pylib.jsonl_writer import ensure_all_directories
 import pylib.config as cfg
+from pylib.occ_group import TARGET_GROUPS
 
 INPUT_JSONL = cfg.PERSONS_WITH_LOCATION_FILE
 LOOKUP_JSON = cfg.OCCUPATION_GROUP_CACHE_FILE
@@ -20,7 +21,7 @@ def get_primary_qid(person):
     return None
 
 
-def getMostRelevantOccupation(person):
+def getMostRelevantOccupation(person, lookup):
     raw_occupation_ids = person.get("occupationIds") or []
     raw_position_held = person.get("positionsHeld") or []
     occupation_ids = []
@@ -28,6 +29,8 @@ def getMostRelevantOccupation(person):
         occupation_ids = raw_position_held + raw_occupation_ids
     else:
         occupation_ids = raw_occupation_ids + raw_position_held
+
+    occupation_ids = raw_position_held + raw_occupation_ids
     if not occupation_ids:
         return None
 
@@ -42,10 +45,16 @@ def getMostRelevantOccupation(person):
     pref_occu_max_ref = -1
 
     for index, occupation in enumerate(occupation_ids):
+        qid = occupation.get("id")
         rank = occupation.get("rank")
         references = occupation.get("references")
         if rank == "deprecated":
             continue
+        is_main = False
+        if qid and qid in lookup:
+            is_main = lookup[qid].get("isMain")
+        if is_main:
+            return occupation.get("id")
         if all_occu_max_ref < references:
             all_occu_max_ref = references
             all_occu_max_ref_index = index
@@ -83,7 +92,7 @@ def run():
 
             person = json.loads(line)
 
-            qid = getMostRelevantOccupation(person)
+            qid = getMostRelevantOccupation(person, lookup)
             if qid and qid in lookup:
                 #    person["occupationInfo"] = lookup[qid]
                 person["mainOccupationName"] = lookup[qid].get("clearname")

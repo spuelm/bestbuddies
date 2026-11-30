@@ -1,7 +1,7 @@
 from importlib.resources import files
 from pathlib import Path
 
-DATA_DIR = Path(__file__).parent.parent.parent / "data"
+DATA_DIR = Path(__file__).parent.parent.parent / "data_20261129"
 
 
 def derive_special_filename(base_filename: str, topic: str) -> str:

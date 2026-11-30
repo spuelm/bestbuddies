@@ -194,7 +194,9 @@ def run():
             if not item.get("hasQid"):
                 continue
             # TODO abfrage auf namen wenn name mit "Liste " beginnt überspringen (mehrere 10k skippen)
-
+            lowertitle = item.get("title").lower()
+            if lowertitle.startswith("liste") or not lowertitle[0].isalpha():
+                continue
             batch.append(item)
             if len(batch) < BATCH_SIZE:
                 continue
@@ -238,7 +240,7 @@ def run():
                     f"Menschen={humans:,} "
                     f"({rate:.2f}%) "
                     f"AL={last_article_length} "
-                    f"{last_title}"
+                    f"{lowertitle}"
                 )
                 batch = []
             except Exception as err:

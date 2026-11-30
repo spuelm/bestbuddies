@@ -95,9 +95,9 @@ def run():
         century_index,
     )
     display_length = 50
-    print(json.dumps(result[:display_length], indent=2, ensure_ascii=False))
+    #  print(json.dumps(result[:display_length], indent=2, ensure_ascii=False))
     print(f"Gefundene Zeitgenossen: {result.__len__():,}".replace(",", "."))
-    print(f"Angezeigt werden die ersten " f"{min(display_length, len(result))} Treffer")
+    #  print(f"Angezeigt werden die ersten " f"{min(display_length, len(result))} Treffer")
 
     groups = defaultdict(list)
 

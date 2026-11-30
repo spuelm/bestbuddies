@@ -78,7 +78,7 @@ def run():
             for century in centuries:
                 century_index.setdefault(century, []).append(person["wikidataId"])
             processed += 1
-            if processed % 10000 == 0:
+            if processed % 100000 == 0:
                 print(f"{processed:,}".replace(",", ".") + " verarbeitet")
     with open(INDEX_FILE, "w", encoding="utf-8") as f:
         json.dump(
